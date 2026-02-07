@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AS Level Maths: Vectors Masterclass</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <!-- MathJax for LaTeX Rendering -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <style>
+        .vector-grid {
+            background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        /* Ensure MathJax doesn't cause overflow in buttons */
+        .option-btn mjx-container {
+            margin: 0 !important;
+            display: inline-block !important;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans leading-relaxed">
+
+<div id="app" class="max-w-4xl mx-auto px-4 py-8">
+    <!-- Header -->
+    <header class="text-center mb-12">
+        <h1 class="text-4xl font-extrabold text-slate-800 mb-2">Vectors: Zero to Hero</h1>
+        <p class="text-lg text-slate-600">Edexcel AS Level Mathematics Syllabus</p>
+        <div class="mt-4 flex justify-center gap-4">
+            <button onclick="showSection('lesson')" id="btn-lesson" class="px-6 py-2 rounded-full bg-blue-600 text-white font-semibold shadow-md hover:bg-blue-700 transition">Study Lesson</button>
+            <button onclick="showSection('quiz')" id="btn-quiz" class="px-6 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-semibold shadow-sm hover:bg-blue-50 transition">Take Quiz</button>
+        </div>
+    </header>
+
+    <!-- LESSON SECTION -->
+    <section id="lesson-section" class="fade-in">
+        <div class="space-y-12">
+            <!-- Concept 1 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4">1. What is a Vector?</h2>
+                <p class="mb-4">A <strong>scalar</strong> has only magnitude (size). A <strong>vector</strong> has magnitude <em>and</em> direction.</p>
+                <div class="grid md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <h3 class="font-bold mb-2">Notation</h3>
+                        <ul class="list-disc ml-5 space-y-2 text-sm">
+                            <li><strong>Bold:</strong> $\mathbf{a}$ (In exams, underline it: $\underline{a}$)</li>
+                            <li><strong>Points:</strong> $\vec{AB}$ (Movement from A to B)</li>
+                            <li><strong>Columns:</strong> $\begin{pmatrix} x \\ y \end{pmatrix}$</li>
+                            <li><strong>Unit Vectors:</strong> $x\mathbf{i} + y\mathbf{j}$</li>
+                        </ul>
+                    </div>
+                    <div class="flex justify-center bg-white p-2 rounded border vector-grid">
+                        <svg width="240" height="180" viewBox="0 0 240 180">
+                            <defs><marker id="arrowhead-lesson" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/></marker></defs>
+                            <line x1="40" y1="140" x2="200" y2="40" stroke="#3b82f6" stroke-width="3" marker-end="url(#arrowhead-lesson)" />
+                            <text x="30" y="155" font-size="14" font-weight="bold">A(1,2)</text>
+                            <text x="180" y="30" font-size="14" font-weight="bold">B(5,5)</text>
+                            <text x="120" y="105" fill="#3b82f6" font-weight="bold" font-size="16">a</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept 2 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4">2. Vector Addition</h2>
+                <p class="mb-4">Follow vectors "nose-to-tail". Algebraically, add the $x$ components and $y$ components.</p>
+                <div class="grid md:grid-cols-2 gap-6 items-center">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                        <p class="font-mono text-sm">If $\mathbf{a} = \begin{pmatrix} 3 \\ 1 \end{pmatrix}$ and $\mathbf{b} = \begin{pmatrix} 1 \\ 4 \end{pmatrix}$</p>
+                        <p class="font-mono text-sm mt-2">Resultant: $\begin{pmatrix} 3+1 \\ 1+4 \end{pmatrix} = \begin{pmatrix} 4 \\ 5 \end{pmatrix}$</p>
+                    </div>
+                    <div class="flex justify-center bg-white p-2 rounded border vector-grid">
+                        <svg width="200" height="150" viewBox="0 0 200 150">
+                            <line x1="30" y1="120" x2="100" y2="100" stroke="#64748b" stroke-width="2" marker-end="url(#arrowhead-lesson)" />
+                            <line x1="100" y1="100" x2="150" y2="30" stroke="#64748b" stroke-width="2" marker-end="url(#arrowhead-lesson)" />
+                            <line x1="30" y1="120" x2="150" y2="30" stroke="#ef4444" stroke-width="2" stroke-dasharray="4" marker-end="url(#arrowhead-lesson)" />
+                            <text x="60" y="130" font-size="12">a</text>
+                            <text x="135" y="75" font-size="12">b</text>
+                            <text x="80" y="65" fill="#ef4444" font-weight="bold">a+b</text>
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concept 3 -->
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-blue-700 mb-4">3. Magnitude (Length)</h2>
+                <p class="mb-4">The magnitude of vector $\mathbf{a} = x\mathbf{i} + y\mathbf{j}$ is its length, found using Pythagoras' Theorem.</p>
+                <div class="bg-slate-800 text-white p-6 rounded-xl font-serif text-xl text-center">
+                    $$|\mathbf{a}| = \sqrt{x^2 + y^2}$$
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- QUIZ SECTION -->
+    <section id="quiz-section" class="hidden fade-in">
+        <div id="quiz-container" class="bg-white p-8 rounded-2xl shadow-lg border border-slate-200">
+            <div id="quiz-header" class="mb-6 flex justify-between items-center">
+                <span id="question-count" class="text-sm font-bold uppercase tracking-wider text-slate-500">Question 1 of 8</span>
+                <span id="score-display" class="text-sm font-bold text-blue-600">Score: 0</span>
+            </div>
+            
+            <div id="question-content">
+                <!-- Dynamic Content -->
+            </div>
+
+            <div id="feedback" class="mt-6 hidden p-4 rounded-xl"></div>
+
+            <button id="next-btn" onclick="handleNext()" class="mt-8 w-full py-3 bg-slate-800 text-white rounded-xl font-bold hover:bg-slate-900 transition hidden">
+                Next Question
+            </button>
+        </div>
+    </section>
+</div>
+
+<script>
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let questions = [];
+
+    function formatNotation(x, y) {
+        const xPart = `${x}\\mathbf{i}`;
+        const sign = y >= 0 ? '+' : ''; 
+        const yPart = `${y}\\mathbf{j}`;
+        return `${xPart}${sign}${yPart}`;
+    }
+
+    const quizDataTemplate = [
+        {
+            type: 'notation',
+            title: 'Notation Conversion',
+            getQuestion: (v) => `Express the vector $\\begin{pmatrix} ${v.x} \\\\ ${v.y} \\end{pmatrix}$ in $\\mathbf{i}, \\mathbf{j}$ notation.`,
+            getCorrect: (v) => formatNotation(v.x, v.y),
+            getOptions: (v) => [
+                formatNotation(v.x, v.y),
+                formatNotation(v.y, v.x),
+                formatNotation(v.x, -v.y),
+                formatNotation(-v.x, v.y)
+            ],
+            draw: (v) => drawVector(v.x, v.y)
+        },
+        {
+            type: 'addition',
+            title: 'Vector Addition',
+            getQuestion: (v) => `A vector $\\mathbf{a} = \\begin{pmatrix} ${v.x1} \\\\ ${v.y1} \\end{pmatrix}$ is added to $\\mathbf{b} = \\begin{pmatrix} ${v.x2} \\\\ ${v.y2} \\end{pmatrix}$. Find the resultant vector $\\mathbf{a} + \\mathbf{b}$.`,
+            getCorrect: (v) => `\\begin{pmatrix} ${v.x1 + v.x2} \\\\ ${v.y1 + v.y2} \\end{pmatrix}`,
+            getOptions: (v) => [
+                `\\begin{pmatrix} ${v.x1 + v.x2} \\\\ ${v.y1 + v.y2} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x1 - v.x2} \\\\ ${v.y1 - v.y2} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x1 + v.y1} \\\\ ${v.x2 + v.y2} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x1 + v.x2} \\\\ 0 \\end{pmatrix}`
+            ],
+            draw: (v) => drawAddition(v.x1, v.y1, v.x2, v.y2)
+        },
+        {
+            type: 'position',
+            title: 'Position Vectors & Motion',
+            getQuestion: (v) => `A particle travels from point $A(${v.x1}, ${v.y1})$ to point $B(${v.x2}, ${v.y2})$. Write the displacement $\\vec{AB}$ as a column vector.`,
+            getCorrect: (v) => `\\begin{pmatrix} ${v.x2 - v.x1} \\\\ ${v.y2 - v.y1} \\end{pmatrix}`,
+            getOptions: (v) => [
+                `\\begin{pmatrix} ${v.x2 - v.x1} \\\\ ${v.y2 - v.y1} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x1 - v.x2} \\\\ ${v.y1 - v.y2} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x1 + v.x2} \\\\ ${v.y1 + v.y2} \\end{pmatrix}`,
+                `\\begin{pmatrix} ${v.x2} \\\\ ${v.y2} \\end{pmatrix}`
+            ],
+            draw: (v) => drawPointToPoint(v.x1, v.y1, v.x2, v.y2)
+        },
+        {
+            type: 'magnitude',
+            title: 'Calculating Magnitude',
+            getQuestion: (v) => `Find the magnitude of the vector $\\mathbf{v} = ${v.x1}\\mathbf{i} ${v.y1 >= 0 ? '+' : ''} ${v.y1}\\mathbf{j}$.`,
+            getCorrect: (v) => Math.sqrt(v.x1**2 + v.y1**2).toFixed(1).replace('.0', ''),
+            getOptions: (v) => {
+                const ans = Math.sqrt(v.x1**2 + v.y1**2).toFixed(1).replace('.0', '');
+                return [ans, (Math.abs(v.x1) + Math.abs(v.y1)).toString(), (v.x1**2 + v.y1**2).toString(), Math.sqrt(Math.abs(v.x1) + Math.abs(v.y1)).toFixed(1)];
+            },
+            draw: (v) => drawPythagoras(v.x1, v.y1)
+        },
+        {
+            type: 'parallel',
+            title: 'Parallel Vectors',
+            getQuestion: (v) => `Vector $\\mathbf{u} = \\begin{pmatrix} ${v.x1} \\\\ ${v.y1} \\end{pmatrix}$ is parallel to $\\mathbf{v} = \\begin{pmatrix} ${v.x1 * v.k} \\\\ m \\end{pmatrix}$. Find $m$.`,
+            getCorrect: (v) => (v.y1 * v.k).toString(),
+            getOptions: (v) => [
+                (v.y1 * v.k).toString(),
+                (v.y1 + v.k).toString(),
+                (v.x1 * v.k).toString(),
+                (v.y1 / v.k).toFixed(1).replace('.0', '')
+            ],
+            draw: (v) => drawParallel()
+        }
+    ];
+
+    function showSection(section) {
+        document.getElementById('lesson-section').classList.toggle('hidden', section !== 'lesson');
+        document.getElementById('quiz-section').classList.toggle('hidden', section !== 'quiz');
+        
+        document.getElementById('btn-lesson').className = section === 'lesson' 
+            ? "px-6 py-2 rounded-full bg-blue-600 text-white font-semibold shadow-md"
+            : "px-6 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-semibold shadow-sm";
+            
+        document.getElementById('btn-quiz').className = section === 'quiz'
+            ? "px-6 py-2 rounded-full bg-blue-600 text-white font-semibold shadow-md"
+            : "px-6 py-2 rounded-full bg-white text-blue-600 border border-blue-600 font-semibold shadow-sm";
+
+        if (section === 'quiz' && questions.length === 0) startQuiz();
+    }
+
+    function generateRandomQuestions() {
+        const pool = [];
+        const numQuestions = 8;
+        for(let i=0; i<numQuestions; i++) {
+            const template = quizDataTemplate[i % quizDataTemplate.length];
+            const vals = {
+                x1: (Math.floor(Math.random() * 8) + 1) * (Math.random() > 0.5 ? -1 : 1),
+                y1: (Math.floor(Math.random() * 8) + 1) * (Math.random() > 0.5 ? -1 : 1),
+                x2: (Math.floor(Math.random() * 8) + 1) * (Math.random() > 0.5 ? -1 : 1),
+                y2: (Math.floor(Math.random() * 8) + 1) * (Math.random() > 0.5 ? -1 : 1),
+                k: Math.floor(Math.random() * 2) + 2
+            };
+            vals.x = (Math.floor(Math.random() * 6) + 2) * (Math.random() > 0.5 ? -1 : 1);
+            vals.y = (Math.floor(Math.random() * 6) + 2) * (Math.random() > 0.5 ? -1 : 1);
+            
+            const correctStr = template.getCorrect(vals);
+            const rawOptions = template.getOptions(vals);
+            const shuffled = [...new Set(rawOptions)].sort(() => Math.random() - 0.5);
+            const correctIdx = shuffled.indexOf(correctStr);
+
+            pool.push({
+                title: template.title,
+                text: template.getQuestion(vals),
+                correctStr: correctStr,
+                correctIndex: correctIdx,
+                options: shuffled, 
+                svg: template.draw(vals)
+            });
+        }
+        return pool;
+    }
+
+    function drawVector(x, y) {
+        const padding = 50;
+        const w = 300; const h = 180;
+        const scale = Math.min((w - 2 * padding) / Math.abs(x || 1), (h - 2 * padding) / Math.abs(y || 1), 18);
+        
+        const xOff = w / 2 - (x * scale) / 2;
+        const yOff = h / 2 + (y * scale) / 2;
+        
+        const tipX = xOff + x * scale;
+        const tipY = yOff - y * scale;
+
+        return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" class="mx-auto border bg-white vector-grid rounded shadow-inner">
+            <defs>
+                <marker id="q-arr-small" markerWidth="6" markerHeight="4" refX="5.5" refY="2" orient="auto">
+                    <polygon points="0 0, 6 2, 0 4" fill="#3b82f6"/>
+                </marker>
+            </defs>
+            
+            <!-- Component guides -->
+            <line x1="${xOff}" y1="${yOff}" x2="${tipX}" y2="${yOff}" stroke="#cbd5e1" stroke-dasharray="4" />
+            <line x1="${tipX}" y1="${yOff}" x2="${tipX}" y2="${tipY}" stroke="#cbd5e1" stroke-dasharray="4" />
+            
+            <!-- Main Vector -->
+            <line x1="${xOff}" y1="${yOff}" x2="${tipX}" y2="${tipY}" stroke="#3b82f6" stroke-width="3" marker-end="url(#q-arr-small)" />
+            <circle cx="${xOff}" cy="${yOff}" r="3" fill="#1e293b"/>
+            
+            <!-- Labels aligned to components -->
+            <text x="${xOff + (x*scale)/2}" y="${yOff + (y >= 0 ? 18 : -10)}" text-anchor="middle" font-size="14" font-weight="bold" fill="#64748b">${x}</text>
+            <text x="${tipX + (x >= 0 ? 10 : -10)}" y="${yOff - (y*scale)/2}" text-anchor="${x >= 0 ? 'start' : 'end'}" font-size="14" font-weight="bold" fill="#64748b">${y}</text>
+        </svg>`;
+    }
+
+    function drawAddition(x1, y1, x2, y2) {
+        const w = 300, h = 200, p = 30;
+        const minX = Math.min(0, x1, x1 + x2);
+        const maxX = Math.max(0, x1, x1 + x2);
+        const minY = Math.min(0, y1, y1 + y2);
+        const maxY = Math.max(0, y1, y1 + y2);
+        
+        const rangeX = (maxX - minX) || 1;
+        const rangeY = (maxY - minY) || 1;
+        const scale = Math.min((w - 2 * p) / rangeX, (h - 2 * p) / rangeY);
+        
+        const startX = p - minX * scale;
+        const startY = h - p + minY * scale;
+
+        return `<svg width="${w}" height="${h}" class="mx-auto border bg-white vector-grid rounded">
+            <defs><marker id="arr-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#94a3b8"/></marker></defs>
+            <line x1="${startX}" y1="${startY}" x2="${startX + x1*scale}" y2="${startY - y1*scale}" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-gray)"/>
+            <line x1="${startX + x1*scale}" y1="${startY - y1*scale}" x2="${startX + (x1+x2)*scale}" y2="${startY - (y1+y2)*scale}" stroke="#94a3b8" stroke-width="2" marker-end="url(#arr-gray)"/>
+            <line x1="${startX}" y1="${startY}" x2="${startX + (x1+x2)*scale}" y2="${startY - (y1+y2)*scale}" stroke="#ef4444" stroke-width="2" stroke-dasharray="4"/>
+        </svg>`;
+    }
+
+    function drawPointToPoint(x1, y1, x2, y2) {
+        const w = 300, h = 180, p = 40;
+        const isALeft = x1 <= x2;
+        const isABottom = y1 <= y2;
+        
+        const ax = isALeft ? p : w - p;
+        const bx = isALeft ? w - p : p;
+        const ay = isABottom ? h - p : p;
+        const by = isABottom ? p : h - p;
+
+        return `<svg width="${w}" height="${h}" class="mx-auto border bg-white vector-grid rounded">
+            <defs><marker id="arr-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#3b82f6"/></marker></defs>
+            <circle cx="${ax}" cy="${ay}" r="5" fill="#1e293b"/>
+            <circle cx="${bx}" cy="${by}" r="5" fill="#1e293b"/>
+            <line x1="${ax}" y1="${ay}" x2="${bx - (isALeft?8:-8)}" y2="${by + (isABottom?6:-6)}" stroke="#3b82f6" stroke-width="3" marker-end="url(#arr-blue)"/>
+            <text x="${ax + (isALeft?-15:5)}" y="${ay + (isABottom?15:-5)}" font-size="12" font-weight="bold">A(${x1},${y1})</text>
+            <text x="${bx + (isALeft?5:-35)}" y="${by + (isABottom?-5:15)}" font-size="12" font-weight="bold">B(${x2},${y2})</text>
+        </svg>`;
+    }
+
+    function drawPythagoras(x, y) {
+        return `<svg width="240" height="160" class="mx-auto border bg-white vector-grid rounded">
+            <path d="M 60 120 L 180 120 L 180 40 Z" fill="#eff6ff" stroke="#64748b" stroke-width="2" />
+            <line x1="60" y1="120" x2="180" y2="40" stroke="#ef4444" stroke-width="4" />
+            <text x="120" y="140" font-weight="bold" fill="#64748b">${Math.abs(x)}</text>
+            <text x="190" y="85" font-weight="bold" fill="#64748b">${Math.abs(y)}</text>
+        </svg>`;
+    }
+
+    function drawParallel() {
+        return `<svg width="240" height="160" class="mx-auto border bg-white vector-grid rounded">
+            <line x1="40" y1="100" x2="100" y2="40" stroke="#3b82f6" stroke-width="3" />
+            <line x1="120" y1="120" x2="210" y2="30" stroke="#10b981" stroke-width="3" />
+            <text x="50" y="60" fill="#3b82f6" font-weight="bold">u</text>
+            <text x="170" y="60" fill="#10b981" font-weight="bold">v</text>
+        </svg>`;
+    }
+
+    function startQuiz() {
+        questions = generateRandomQuestions();
+        currentQuestionIndex = 0;
+        score = 0;
+        renderQuestion();
+    }
+
+    async function renderQuestion() {
+        const q = questions[currentQuestionIndex];
+        const container = document.getElementById('question-content');
+        document.getElementById('question-count').innerText = `Question ${currentQuestionIndex + 1} of ${questions.length}`;
+        document.getElementById('score-display').innerText = `Score: ${score}`;
+        document.getElementById('feedback').classList.add('hidden');
+        document.getElementById('next-btn').classList.add('hidden');
+
+        container.innerHTML = `
+            <h3 class="text-xl font-bold mb-4 text-slate-800">${q.title}</h3>
+            <div class="mb-8 p-4 bg-slate-100 rounded-2xl">
+                ${q.svg}
+            </div>
+            <p class="text-lg mb-8 font-medium">${q.text}</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                ${q.options.map((opt, index) => `
+                    <button onclick="checkAnswer(this, ${index})" class="option-btn text-left p-5 rounded-2xl border-2 border-slate-200 hover:border-blue-500 hover:bg-blue-50 transition-all duration-200 text-lg shadow-sm bg-white">
+                        $${opt}$
+                    </button>
+                `).join('')}
+            </div>
+        `;
+
+        if (window.MathJax) {
+            await window.MathJax.typesetPromise();
+        }
+    }
+
+    function checkAnswer(btn, clickedIndex) {
+        const q = questions[currentQuestionIndex];
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(b => b.disabled = true);
+
+        const feedback = document.getElementById('feedback');
+        feedback.classList.remove('hidden');
+
+        if (clickedIndex === q.correctIndex) {
+            score++;
+            btn.classList.add('bg-green-50', 'border-green-500', 'text-green-700');
+            feedback.className = "mt-6 p-4 rounded-xl bg-green-100 text-green-800 font-bold border border-green-200";
+            feedback.innerHTML = `<i class="fa-solid fa-circle-check mr-2"></i> Correct! Well done.`;
+        } else {
+            btn.classList.add('bg-red-50', 'border-red-500', 'text-red-700');
+            buttons[q.correctIndex].classList.add('bg-green-50', 'border-green-500');
+            feedback.className = "mt-6 p-4 rounded-xl bg-red-100 text-red-800 font-bold border border-red-200";
+            feedback.innerHTML = `<i class="fa-solid fa-circle-xmark mr-2"></i> Incorrect. The correct answer was $${q.correctStr}$.`;
+            if (window.MathJax) window.MathJax.typesetPromise([feedback]);
+        }
+
+        document.getElementById('next-btn').classList.remove('hidden');
+        if (currentQuestionIndex === questions.length - 1) {
+            document.getElementById('next-btn').innerText = "Finish Quiz";
+        }
+    }
+
+    function handleNext() {
+        if (currentQuestionIndex < questions.length - 1) {
+            currentQuestionIndex++;
+            renderQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        const container = document.getElementById('question-content');
+        document.getElementById('next-btn').classList.add('hidden');
+        container.innerHTML = `
+            <div class="text-center py-12">
+                <div class="text-7xl mb-6">🏁</div>
+                <h2 class="text-4xl font-extrabold mb-4 text-slate-800">Quiz Finished!</h2>
+                <p class="text-2xl text-slate-600 mb-8 font-medium">You scored <span class="text-blue-600 font-bold">${score} / ${questions.length}</span></p>
+                <div class="space-y-4">
+                    <button onclick="startQuiz()" class="w-full md:w-auto px-10 py-4 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 shadow-xl transition-all">
+                        Restart Quiz (New Values)
+                    </button>
+                    <br>
+                    <button onclick="showSection('lesson')" class="w-full md:w-auto px-10 py-4 bg-white text-blue-600 border border-blue-600 rounded-2xl font-bold hover:bg-blue-50 transition-all">
+                        Review Lesson Theory
+                    </button>
+                </div>
+            </div>
+        `;
+    }
+
+    window.onload = () => showSection('lesson');
+</script>
+</body>
+</html>
